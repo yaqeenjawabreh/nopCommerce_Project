@@ -1,0 +1,60 @@
+﻿@model PublicSlideModel
+@inject Nop.Core.IWorkContext WorkContext
+@{
+    var language = await WorkContext.GetWorkingLanguageAsync();
+    var file = System.IO.Path.GetFileNameWithoutExtension((Model.PictureUrl ?? "").Split('?')[0]);
+    var hero = language.LanguageCulture?.Split('-')[0].Equals("en", System.StringComparison.OrdinalIgnoreCase) == true
+        ? file switch
+        {
+            "0000150_hail-bean-slide-1" => (1, "Everything for your brew", "Brewers, cups and specialty coffee in one place.", "Shop now"),
+            "0000151_hail-bean-slide-2" => (2, "Coffee with cardamom", "Fill your home with the aroma of Turkish coffee.", "Explore coffee"),
+            "0000152_hail-bean-slide-3" => (3, "Make lattes like a barista", "Pitchers, scales and tampers for your coffee corner.", "Shop accessories"),
+            _ => (0, "", "", "")
+        } : (0, "", "", "");
+    var label = hero.Item1 > 0 ? $"{hero.Item2}. {hero.Item3} {hero.Item4}" : Model.AltText;
+}
+
+
+@{
+    void slideImage()
+    {
+        @if (hero.Item1 > 0)
+        {
+            <span class="hb-hero @(hero.Item1 == 2 ? "hb-hero-left" : "")" lang="en" dir="ltr">
+                <img class="slider-img" src="@Url.Content($"~/Plugins/Widgets.Swiper/Content/hero-{hero.Item1}.webp")" alt="" loading="@(Model.LazyLoading ? "lazy" : "eager")" />
+                <span class="hb-hero-copy">
+                    <small>HAIL &amp; BEAN</small>
+                    <strong>@hero.Item2</strong>
+                    <span>@hero.Item3</span>
+                    <span class="hb-action">@hero.Item4</span>
+                </span>
+            </span>
+        }
+        else
+        {
+            <img class="slider-img" src="@Model.PictureUrl" alt="@Model.AltText" title="@Model.TitleText" @(Model.LazyLoading ? "loading=lazy" : string.Empty) />
+        }
+    }
+}
+
+@if (!string.IsNullOrEmpty(Model.PictureUrl))
+{
+
+    <div class="swiper-slide">
+        @if (!string.IsNullOrEmpty(Model.LinkUrl))
+        {
+            <a href="@Model.LinkUrl" aria-label="@label">
+                @{ slideImage(); }
+            </a>
+        }
+        else
+        {
+            slideImage();
+        }
+
+        @if (Model.LazyLoading)
+        {
+            <div class="swiper-lazy-preloader"></div>
+        }
+    </div>
+}

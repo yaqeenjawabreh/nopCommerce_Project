@@ -1,0 +1,42 @@
+﻿@using Nop.Core
+@using Nop.Services.Helpers
+@using Nop.Web.Framework.UI
+@inject IWorkContext workContext
+@inject IThemeContext themeContext
+@inject IStoreContext storeContext
+@inject IUserAgentHelper userAgentHelper
+@{
+    var supportRtl = (await workContext.GetWorkingLanguageAsync()).Rtl;
+    var themeName = await themeContext.GetWorkingThemeNameAsync();
+
+    //Font Awesome
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous"></link>
+
+    //Google Font
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,600" rel="stylesheet"></link>
+    <link href="https://fonts.googleapis.com/css?family=Caveat+Brush" rel="stylesheet"></link>
+
+    var currentStore = storeContext.GetCurrentStoreAsync().Id;
+
+    //add main CSS file
+    if (supportRtl)
+    {
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/owl.carousel.rtl.css");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/responsive.rtl.css");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/color/brown.css");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/styles.rtl.css");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/bootstrap.rtl.css");
+    }
+    else
+    {
+
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/owl.carousel.css");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/responsive.css");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/color/brown.css");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/styles.css");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/bootstrap.css");
+    }
+    //add jQuery UI css file
+    NopHtml.AppendCssFileParts("~/lib_npm/jquery-ui-dist/jquery-ui.min.css");
+
+}

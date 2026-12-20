@@ -1,0 +1,28 @@
+﻿@{
+    Layout = "_Root";
+}
+
+@if (IsSectionDefined("Breadcrumb"))
+{
+    @section BreadcrumbRoot {
+    @await RenderSectionAsync("Breadcrumb")
+    }
+}
+
+@if (IsSectionDefined("Swiper"))
+{
+    @section SwiperRoot {
+    @await RenderSectionAsync("Swiper")
+    }
+}
+
+
+<div class="container">
+    <div class="center-1">
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.MainColumnBefore })
+        @RenderBody()
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.MainColumnAfter })
+    </div>
+</div>
+
+

@@ -1,0 +1,11 @@
+{
+  "Group": "Widgets",
+  "FriendlyName": "Barista AI – Smart shopping & support assistant",
+  "SystemName": "Widgets.BaristaAI",
+  "Version": "1.0.0",
+  "SupportedVersions": [ "4.80" ],
+  "Author": "Hail & Bean",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Plugin.Widgets.BaristaAI.dll",
+  "Description": "AI-powered customer support and shopping assistant (Arabic & English). Answers questions about products, prices, stock, categories, shipping, payment methods, discounts and the customer's orders using live store data, and recommends products with one-click add to cart."
+}

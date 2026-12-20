@@ -1,0 +1,27 @@
+.nop-slider {
+  --swiper-navigation-color: #fff;
+  --swiper-pagination-color: #fff
+}
+
+.nop-slider .swiper-button-disabled {
+  pointer-events: auto;
+}
+
+.nop-slider .slider-img {
+  max-width: 100%;
+}
+
+/* Hail & Bean English hero */
+.nop-slider .hb-hero { position:relative; display:block; color:#fff6ed; text-decoration:none; }
+.nop-slider .hb-hero img { display:block; width:100%; }
+.hb-hero-copy { position:absolute; inset:0; padding:0 7%; display:flex; flex-direction:column; align-items:flex-end; justify-content:center; text-align:right; gap:clamp(8px,1.2vw,22px); background:linear-gradient(90deg,transparent 30%,rgba(30,14,13,.73)); font:500 clamp(15px,1.75vw,34px)/1.35 'Poppins',Arial,sans-serif; }
+.hb-hero-left .hb-hero-copy { align-items:flex-start; text-align:left; background:linear-gradient(90deg,rgba(30,14,13,.77),transparent 70%); }
+.hb-hero-copy small { font:bold .89em Georgia,serif; letter-spacing:.16em; color:#e5ba8f; }
+.hb-hero-copy strong { font-size:2.12em; line-height:1.12; color:#fff6ed; }
+.hb-hero-copy .hb-action { margin-top:.55em; border-radius:2em; padding:.52em 1.38em; background:#d5ac83; color:#382426; font-weight:700; }
+@media(max-width:700px) {
+ .nop-slider .hb-hero img { height:clamp(260px,60vw,340px); object-fit:cover; }
+ .hb-hero-copy { font-size:14px; background-color:rgba(23,10,8,.28); padding:0 8%; }
+ .hb-hero-copy strong { font-size:1.8em; }
+ .hb-hero-copy span:not(.hb-action) { max-width:24em; }
+}

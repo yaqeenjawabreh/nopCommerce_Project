@@ -1,0 +1,162 @@
+@model ConfigurationModel
+@{
+    Layout = "_ConfigurePlugin";
+}
+
+<form asp-controller="WidgetsBaristaAI" asp-action="Configure" method="post">
+    <section class="content">
+        <div class="container-fluid">
+            <div class="cards-group">
+
+                <div class="card card-default">
+                    <div class="card-body">
+                        <p style="font-size:15px;margin:0">☕ @T("Plugins.Widgets.BaristaAI.Instructions")</p>
+                    </div>
+                </div>
+
+                <div class="card card-default">
+                    <div class="card-header">
+                        <i class="fas fa-robot"></i>
+                        @T("Plugins.Widgets.BaristaAI.Configuration")
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group row">
+                            <div class="col-md-3"><nop-label asp-for="Enabled" /></div>
+                            <div class="col-md-9"><nop-editor asp-for="Enabled" /></div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-3"><nop-label asp-for="ProviderId" /></div>
+                            <div class="col-md-9"><nop-select asp-for="ProviderId" asp-items="Model.AvailableProviders" /></div>
+                        </div>
+                        <div class="form-group row" id="group-api-key">
+                            <div class="col-md-3"><nop-label asp-for="ApiKey" /></div>
+                            <div class="col-md-9">
+                                <input asp-for="ApiKey" type="password" class="form-control" autocomplete="new-password" value=""
+                                       placeholder="@(Model.HasApiKey ? T("Plugins.Widgets.BaristaAI.Fields.ApiKey.Saved").Text : "")" />
+                                @if (Model.HasApiKey)
+                                {
+                                    <small class="text-success"><i class="fas fa-check"></i> @T("Plugins.Widgets.BaristaAI.Fields.ApiKey.Saved")</small>
+                                }
+                            </div>
+                        </div>
+                        <div class="form-group row" id="group-model">
+                            <div class="col-md-3"><nop-label asp-for="ModelName" /></div>
+                            <div class="col-md-9"><nop-editor asp-for="ModelName" /></div>
+                        </div>
+                        <div class="form-group row" id="group-base-url">
+                            <div class="col-md-3"><nop-label asp-for="ApiBaseUrl" /></div>
+                            <div class="col-md-9"><nop-editor asp-for="ApiBaseUrl" /></div>
+                        </div>
+                        <div class="form-group row" id="group-temperature">
+                            <div class="col-md-3"><nop-label asp-for="Temperature" /></div>
+                            <div class="col-md-9"><nop-editor asp-for="Temperature" /></div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-3"><nop-label asp-for="MaxProductsPerAnswer" /></div>
+                            <div class="col-md-9"><nop-editor asp-for="MaxProductsPerAnswer" /></div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-3"><nop-label asp-for="ShareCouponCodes" /></div>
+                            <div class="col-md-9"><nop-editor asp-for="ShareCouponCodes" /></div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-3"><nop-label asp-for="LogConversations" /></div>
+                            <div class="col-md-9"><nop-editor asp-for="LogConversations" /></div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-3"><nop-label asp-for="KnowledgeBase" /></div>
+                            <div class="col-md-9"><nop-textarea asp-for="KnowledgeBase" style="min-height:180px" /></div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-9 offset-md-3">
+                                <button type="submit" name="save" class="btn btn-primary"><i class="far fa-save"></i> @T("Admin.Common.Save")</button>
+                                <button type="submit" name="test" class="btn btn-info" id="btn-test"><i class="fas fa-plug"></i> @T("Plugins.Widgets.BaristaAI.Test")</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-default">
+                    <div class="card-header">
+                        <i class="fas fa-comments"></i>
+                        @T("Plugins.Widgets.BaristaAI.Stats")
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3 col-6">
+                                <div class="small-box bg-info"><div class="inner"><h3>@Model.TotalConversations</h3><p>@T("Plugins.Widgets.BaristaAI.Stats.Total")</p></div><div class="icon"><i class="fas fa-comments"></i></div></div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="small-box bg-success"><div class="inner"><h3>@Model.ConversationsLast7Days</h3><p>@T("Plugins.Widgets.BaristaAI.Stats.Last7Days")</p></div><div class="icon"><i class="fas fa-calendar-week"></i></div></div>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>@T("Plugins.Widgets.BaristaAI.Stats.TopProducts")</strong>
+                                @if (Model.TopRecommendedProducts.Any())
+                                {
+                                    <ol style="margin:6px 0 0">
+                                        @foreach (var product in Model.TopRecommendedProducts)
+                                        {
+                                            <li><a href="@Url.Action("Edit", "Product", new { id = product.ProductId, area = "Admin" })">@product.Name</a> <span class="badge bg-secondary">@product.Count</span></li>
+                                        }
+                                    </ol>
+                                }
+                                else
+                                {
+                                    <p class="text-muted">@T("Plugins.Widgets.BaristaAI.Stats.None")</p>
+                                }
+                            </div>
+                        </div>
+
+                        <h5 style="margin-top:12px">@T("Plugins.Widgets.BaristaAI.Stats.Recent")</h5>
+                        @if (Model.RecentConversations.Any())
+                        {
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:140px">@T("Plugins.Widgets.BaristaAI.Stats.Date")</th>
+                                            <th style="width:170px">@T("Plugins.Widgets.BaristaAI.Stats.Customer")</th>
+                                            <th>@T("Plugins.Widgets.BaristaAI.Stats.Question")</th>
+                                            <th>@T("Plugins.Widgets.BaristaAI.Stats.Answer")</th>
+                                            <th style="width:110px">@T("Plugins.Widgets.BaristaAI.Stats.Engine")</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var log in Model.RecentConversations)
+                                        {
+                                            <tr>
+                                                <td>@log.CreatedOn.ToString("yyyy-MM-dd HH:mm")</td>
+                                                <td>@log.Customer</td>
+                                                <td>@log.Question</td>
+                                                <td style="white-space:pre-line">@log.Answer @if (log.ProductsCount > 0) { <span class="badge bg-warning">+@log.ProductsCount 🛒</span> }</td>
+                                                <td>@log.Engine</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-muted">@T("Plugins.Widgets.BaristaAI.Stats.None")</p>
+                        }
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+</form>
+
+<script>
+    $(function () {
+        function toggleProviderFields() {
+            var provider = parseInt($('#@Html.IdFor(m => m.ProviderId)').val(), 10);
+            var external = provider !== 0;
+            $('#group-api-key, #group-model, #group-temperature, #btn-test').toggle(external);
+            $('#group-base-url').toggle(provider === 20);
+        }
+        $('#@Html.IdFor(m => m.ProviderId)').on('change', toggleProviderFields);
+        toggleProviderFields();
+    });
+</script>

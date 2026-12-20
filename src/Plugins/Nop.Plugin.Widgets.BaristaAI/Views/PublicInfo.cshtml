@@ -1,0 +1,68 @@
+@model PublicInfoModel
+@{
+    var welcome = string.Format(T("Plugins.Widgets.BaristaAI.Welcome").Text, string.IsNullOrWhiteSpace(Model.CustomerName) ? string.Empty : " " + Model.CustomerName);
+    var texts = new Dictionary<string, string>
+    {
+        ["welcome"] = welcome,
+        ["typing"] = T("Plugins.Widgets.BaristaAI.Typing").Text,
+        ["addToCart"] = T("Plugins.Widgets.BaristaAI.AddToCart").Text,
+        ["added"] = T("Plugins.Widgets.BaristaAI.Added").Text,
+        ["view"] = T("Plugins.Widgets.BaristaAI.View").Text,
+        ["outOfStock"] = T("Plugins.Widgets.BaristaAI.OutOfStock").Text,
+        ["error"] = T("Plugins.Widgets.BaristaAI.Error").Text
+    };
+}
+<link rel="stylesheet" href="~/Plugins/Widgets.BaristaAI/Content/barista-ai.css" />
+
+<div id="barista-ai" class="barista-ai @(Model.IsRtl ? "is-rtl" : "is-ltr")" dir="@(Model.IsRtl ? "rtl" : "ltr")"
+     data-chat-scope="@Model.ChatScope"
+     data-ask-url="@Model.AskUrl"
+     data-product-id="@Model.ProductId"
+     data-texts="@Newtonsoft.Json.JsonConvert.SerializeObject(texts)"
+     data-starters="@Newtonsoft.Json.JsonConvert.SerializeObject(Model.StarterSuggestions)">
+    @Html.AntiForgeryToken()
+
+    <button type="button" class="barista-ai__launcher" aria-label="@T("Plugins.Widgets.BaristaAI.Open")" aria-expanded="false" aria-controls="barista-ai-panel" title="@T("Plugins.Widgets.BaristaAI.Open")">
+        <svg class="barista-ai__launcher-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M10 18h24v10a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10V18z" fill="currentColor" />
+            <path d="M34 21h3a5 5 0 0 1 0 10h-3" fill="none" stroke="currentColor" stroke-width="3" />
+            <path d="M17 7c-2 3 2 4 0 7M23 6c-2 3 2 4 0 8M29 7c-2 3 2 4 0 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" class="barista-ai__steam" />
+            <path d="M8 41h28" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <span class="barista-ai__launcher-label">@T("Plugins.Widgets.BaristaAI.Title")</span>
+        <span class="barista-ai__badge" aria-hidden="true">AI</span>
+    </button>
+
+    <section id="barista-ai-panel" class="barista-ai__panel" role="dialog" aria-modal="false" aria-labelledby="barista-ai-title" hidden>
+        <header class="barista-ai__header">
+            <div class="barista-ai__avatar" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><path d="M10 18h24v10a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10V18z" fill="currentColor" /><path d="M34 21h3a5 5 0 0 1 0 10h-3" fill="none" stroke="currentColor" stroke-width="3" /></svg>
+            </div>
+            <div class="barista-ai__heading">
+                <h2 id="barista-ai-title">@T("Plugins.Widgets.BaristaAI.Title")</h2>
+                <p><span class="barista-ai__online" aria-hidden="true"></span>@T("Plugins.Widgets.BaristaAI.Subtitle")</p>
+            </div>
+            <button type="button" class="barista-ai__icon-btn barista-ai__clear" title="@T("Plugins.Widgets.BaristaAI.Clear")" aria-label="@T("Plugins.Widgets.BaristaAI.Clear")">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <button type="button" class="barista-ai__icon-btn barista-ai__close" title="@T("Plugins.Widgets.BaristaAI.Close")" aria-label="@T("Plugins.Widgets.BaristaAI.Close")">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+            </button>
+        </header>
+
+        <div class="barista-ai__messages" role="log" aria-live="polite"></div>
+
+        <div class="barista-ai__suggestions" aria-label="suggestions"></div>
+
+        <form class="barista-ai__form" autocomplete="off">
+            <label for="barista-ai-input" class="barista-ai__sr-only">@T("Plugins.Widgets.BaristaAI.Placeholder")</label>
+            <textarea id="barista-ai-input" class="barista-ai__input" rows="1" maxlength="600" placeholder="@T("Plugins.Widgets.BaristaAI.Placeholder")"></textarea>
+            <button type="submit" class="barista-ai__send" aria-label="@T("Plugins.Widgets.BaristaAI.Send")" title="@T("Plugins.Widgets.BaristaAI.Send")">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z" fill="currentColor" /></svg>
+            </button>
+        </form>
+        <p class="barista-ai__disclaimer">@T("Plugins.Widgets.BaristaAI.Disclaimer")</p>
+    </section>
+</div>
+
+<script src="~/Plugins/Widgets.BaristaAI/Content/barista-ai.js" asp-location="Footer"></script>

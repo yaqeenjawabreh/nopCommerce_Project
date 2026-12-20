@@ -1,0 +1,26 @@
+@model CustomerNavigationModel
+<div class="block block-account-navigation">
+    <div class="title">
+        <strong>@T("Account.Navigation")</strong>
+        <div class="sublist-toggle fa"></div>
+    </div>
+    <div class="listbox">
+        <ul class="list">
+            @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.AccountNavigationBefore, additionalData = Model })
+            @foreach (var item in Model.CustomerNavigationItems)
+            {
+                if (item.Tab == (int)CustomerNavigationEnum.DownloadableProducts ||
+                    item.Tab == (int)CustomerNavigationEnum.BackInStockSubscriptions ||
+                    item.Tab == (int)CustomerNavigationEnum.RewardPoints)
+                {
+                    continue;
+                }
+
+                <li class="@item.ItemClass">
+                    <a href="@Url.RouteUrl(item.RouteName)" class="@(Model.SelectedTab == item.Tab ? "active" : "inactive")">@(item.Title)</a>
+                </li>
+            }
+            @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.AccountNavigationAfter, additionalData = Model })
+        </ul>
+    </div>
+</div>
